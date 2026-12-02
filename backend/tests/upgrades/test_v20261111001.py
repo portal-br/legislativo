@@ -13,8 +13,10 @@ import pytest
 PROFILE = "portalbrasil.legislativo:base"
 SOURCE = "20261004001"
 DESTINATION = "20261111001"
-#: The run goes on to the next step, the null step of 20261113001.
-CURRENT = "20261113001"
+#: The run goes on to the next steps: the null step of 20261113001, then the
+#: step of 20261202001, which is the current version.
+NEXT = "20261113001"
+CURRENT = "20261202001"
 QUERYSTRING_PROFILE = "plone.app.querystring:default"
 CURRENT_UID_PREFIX = "plone.app.querystring.operation.string.currentUID."
 CURRENT_UID_OPERATION = "plone.app.querystring.queryparser._currentUID"
@@ -56,14 +58,15 @@ class TestUpgrade:
     def test_available(self):
         """The site at the source version is offered the two handlers of this step.
 
-        ``listUpgrades`` also offers the step that follows, to the current version.
+        ``listUpgrades`` also offers the steps that follow, to the current version.
         """
         steps = self._steps()
 
         assert [(s["ssource"], s["sdest"]) for s in steps] == [
             (SOURCE, DESTINATION),
             (SOURCE, DESTINATION),
-            (DESTINATION, CURRENT),
+            (DESTINATION, NEXT),
+            (NEXT, CURRENT),
         ]
 
     @pytest.mark.parametrize("profile_id", DEPENDENCIES)

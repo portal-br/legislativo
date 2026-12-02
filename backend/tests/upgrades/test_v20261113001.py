@@ -8,6 +8,8 @@ import pytest
 PROFILE = "portalbrasil.legislativo:base"
 SOURCE = "20261111001"
 DESTINATION = "20261113001"
+#: The step that follows, from 20261202001, which is the current version.
+NEXT = "20261202001"
 
 
 class TestUpgrade:
@@ -31,17 +33,22 @@ class TestUpgrade:
         return steps
 
     def test_available(self):
-        """The site at the source version is offered exactly this step."""
+        """The site at the source version is offered this step, then the step that follows."""
         steps = self._steps()
 
-        assert [(s["ssource"], s["sdest"]) for s in steps] == [(SOURCE, DESTINATION)]
+        assert [(s["ssource"], s["sdest"]) for s in steps] == [
+            (SOURCE, DESTINATION),
+            (DESTINATION, NEXT),
+        ]
 
     def test_reaches_destination(self):
-        """Running the step records the destination version of the base profile."""
-        self.setup_tool.upgradeProfile(PROFILE)
+        """Running this step records its destination, and leaves the next step pending."""
+        self.setup_tool.upgradeProfile(PROFILE, dest=DESTINATION)
 
         assert self.setup_tool.getLastVersionForProfile(PROFILE) == (DESTINATION,)
-        assert self.setup_tool.listUpgrades(PROFILE) == []
+        assert [(s["ssource"], s["sdest"]) for s in self._steps()] == [
+            (DESTINATION, NEXT),
+        ]
 
     def test_upgrades_no_other_profile(self, monkeypatch):
         """The null step never upgrades another profile itself."""

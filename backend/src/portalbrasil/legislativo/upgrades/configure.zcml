@@ -18,6 +18,7 @@
 
   <include package=".v20261111001" />
   <include package=".v20261113001" />
+  <include package=".v20261202001" />
 
   <!-- -*- extra stuff goes here -*- -->
 

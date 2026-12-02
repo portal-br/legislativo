@@ -1,0 +1,18 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="portalbrasil.legislativo:base"
+      source="20261113001"
+      destination="20261202001"
+      >
+    <genericsetup:upgradeStep
+        title="Allow versioning of large files and images"
+        description="Disables the CMFEditions modifier that refuses to version Files and Images over 25 MiB."
+        handler=".disable_large_file_guard"
+        />
+  </genericsetup:upgradeSteps>
+
+</configure>
