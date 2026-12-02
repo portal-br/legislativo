@@ -27,7 +27,7 @@
       description="Configura um novo site com o Portal Modelo"
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/default"
-      post_handler=".setuphandlers.content.create_base_content"
+      post_handler=".setuphandlers.post_install"
       />
 
   <!-- Hide Uninstall Profile-->
