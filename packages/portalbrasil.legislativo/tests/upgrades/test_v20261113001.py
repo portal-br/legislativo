@@ -8,8 +8,10 @@ import pytest
 PROFILE = "portalbrasil.legislativo:base"
 SOURCE = "20261111001"
 DESTINATION = "20261113001"
-#: The step that follows, from 20261202001, which is the current version.
+#: The step that follows, from 20261202001, which is not the current version.
 NEXT = "20261202001"
+#: The current version, after the step that follows.
+CURRENT = "20261215001"
 
 
 class TestUpgrade:
@@ -39,6 +41,7 @@ class TestUpgrade:
         assert [(s["ssource"], s["sdest"]) for s in steps] == [
             (SOURCE, DESTINATION),
             (DESTINATION, NEXT),
+            (NEXT, CURRENT),
         ]
 
     def test_reaches_destination(self):
@@ -48,6 +51,7 @@ class TestUpgrade:
         assert self.setup_tool.getLastVersionForProfile(PROFILE) == (DESTINATION,)
         assert [(s["ssource"], s["sdest"]) for s in self._steps()] == [
             (DESTINATION, NEXT),
+            (NEXT, CURRENT),
         ]
 
     def test_upgrades_no_other_profile(self, monkeypatch):

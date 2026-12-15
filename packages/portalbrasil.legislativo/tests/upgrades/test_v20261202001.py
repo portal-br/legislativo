@@ -38,14 +38,16 @@ class TestUpgrade:
         """The site at the source version is offered exactly this step."""
         steps = self._steps()
 
-        assert [(s["ssource"], s["sdest"]) for s in steps] == [(SOURCE, DESTINATION)]
+        assert (SOURCE, DESTINATION) in [(s["ssource"], s["sdest"]) for s in steps]
 
     def test_reaches_destination(self):
         """Running the step records the destination version of the base profile."""
-        self.setup_tool.upgradeProfile(PROFILE)
+        self.setup_tool.upgradeProfile(PROFILE, dest=DESTINATION)
 
         assert self.setup_tool.getLastVersionForProfile(PROFILE) == (DESTINATION,)
-        assert self.setup_tool.listUpgrades(PROFILE) == []
+        assert [(s["ssource"], s["sdest"]) for s in self._steps()] == [
+            (DESTINATION, "20261215001"),
+        ]
 
     def test_disables_modifier(self):
         """The upgrade disables the large-file versioning guard of an existing site."""

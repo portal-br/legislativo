@@ -14,9 +14,9 @@ PROFILE = "portalbrasil.legislativo:base"
 SOURCE = "20261004001"
 DESTINATION = "20261111001"
 #: The run goes on to the next steps: the null step of 20261113001, then the
-#: step of 20261202001, which is the current version.
+#: step of 20261202001, then the step of 20261215001, which is the current version.
 NEXT = "20261113001"
-CURRENT = "20261202001"
+CURRENT = "20261215001"
 QUERYSTRING_PROFILE = "plone.app.querystring:default"
 CURRENT_UID_PREFIX = "plone.app.querystring.operation.string.currentUID."
 CURRENT_UID_OPERATION = "plone.app.querystring.queryparser._currentUID"
@@ -66,7 +66,8 @@ class TestUpgrade:
             (SOURCE, DESTINATION),
             (SOURCE, DESTINATION),
             (DESTINATION, NEXT),
-            (NEXT, CURRENT),
+            (NEXT, "20261202001"),
+            ("20261202001", CURRENT),
         ]
 
     @pytest.mark.parametrize("profile_id", DEPENDENCIES)
@@ -106,7 +107,7 @@ class TestUpgrade:
             "sourceset"
         ]
         assert "sizes" in sourceset[0]
-        assert self.setup_tool.getLastVersionForProfile(CORE_PROFILE) == ("6206",)
+        assert self.setup_tool.getLastVersionForProfile(CORE_PROFILE) == ("6207",)
 
     def test_core_profile_unrecorded_is_kept(self, monkeypatch):
         """A site without a recorded core version never has the core profile upgraded."""
