@@ -1,5 +1,8 @@
 packages:
-  # all packages in direct subdirs of packages/
+  # all packages in direct subdirs of core/packages/
   - 'core/packages/*'
+  # The add-on of this repository, in packages/ at the root of the repository
+  - '../packages/legislativo'
+  # Add-ons checked out in packages/ by mrs-developer (sc-volto-light-theme)
   - 'packages/*'
   - 'packages/**/packages/*'

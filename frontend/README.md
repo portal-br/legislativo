@@ -125,7 +125,7 @@ Run unit tests.
 make test
 ```
 
-### Run Cypress tests
+### Run acceptance tests
 
 Run each of these steps in separate terminal sessions.
 
@@ -141,7 +141,7 @@ In the second session, start the backend acceptance server.
 make acceptance-backend-start
 ```
 
-In the third session, start the Cypress interactive test runner.
+In the third session, start the Playwright interactive test runner.
 
 ```shell
 make acceptance-test

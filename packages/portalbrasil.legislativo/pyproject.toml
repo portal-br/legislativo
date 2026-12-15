@@ -1,0 +1,202 @@
+[project]
+name = "portalbrasil.legislativo"
+dynamic = ["version"]
+description = "Portal Modelo: Ferramenta de portais para casas do legislativo brasileiro"
+readme = "README.md"
+license = "GPL-2.0-only"
+requires-python = "==3.14.*"
+authors = [
+    { name = "PloneGov-BR", email = "gov@plone.org.br" },
+]
+keywords = [
+    "CMS",
+    "Plone",
+    "Python",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.2",
+    "Framework :: Plone :: Addon",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "Products.CMFPlone==6.2.3",
+    "plone.api",
+    "plone.restapi",
+    "plone.volto",
+    "plone.formblock[honeypot]==1.0.0a4",
+    "plonegovbr.brfields==1.0.0b1",
+    "plonegovbr.socialmedia>=3.1.0",
+    "sc-voltolighttheme==1.0.0a16",
+    "plone.exportimport>=2.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/portal-br/legislativo"
+PyPI = "https://pypi.org/project/portalbrasil.legislativo"
+Source = "https://github.com/portal-br/legislativo"
+Tracker = "https://github.com/portal-br/legislativo/issues"
+
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[tool.hatch.version]
+path = "src/portalbrasil/legislativo/__init__.py"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+strict-naming = true
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/.github",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portalbrasil"]
+
+[tool.towncrier]
+directory = "news/"
+filename = "CHANGELOG.md"
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## {version} ({project_date})"
+template = "news/.changelog_template.jinja"
+issue_format = "[#{issue}](https://github.com/portal-br/legislativo/issues/{issue})"
+underlines = ["", "", ""]
+
+[[tool.towncrier.type]]
+directory = "breaking"
+name = "Breaking"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "feature"
+name = "Funcionalidade"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "bugfix"
+name = "Correção de Bug"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "internal"
+name = "Interno"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "documentation"
+name = "Documentação"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "tests"
+name = "Teste"
+showcontent = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+fix = true
+lint.select = [
+    # flake8-2020
+    "YTT",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pyflakes
+    "F",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+]
+lint.ignore = [
+    # DoNotAssignLambda
+    "E731",
+]
+
+[tool.ruff.lint.isort]
+case-sensitive = false
+no-sections = true
+force-single-line = true
+from-first = true
+lines-after-imports = 2
+lines-between-types = 1
+order-by-type = false
+
+[tool.ruff.format]
+preview = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "RUF001", "S101"]
+
+[tool.check-manifest]
+ignore = [
+    ".editorconfig",
+    ".flake8",
+    "dependabot.yml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source_pkgs = ["portalbrasil.legislativo", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/portalbrasil/legislativo/locales/*.py",
+]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+files = ["src"]
+# Zope and Plone base classes (layers, services, tools, browser layers) come
+# from packages without type information, so subclassing them means
+# subclassing Any.
+disallow_subclassing_any = false
+
+[[tool.mypy.overrides]]
+# Zope and Plone packages ship neither inline types nor a py.typed marker,
+# and no stub packages exist for them.
+module = [
+  "AccessControl.*",
+  "App.*",
+  "OFS.*",
+  "Products.*",
+  "Testing.*",
+  "ZPublisher.*",
+  "plone.*",
+  "transaction.*",
+  "zExceptions.*",
+  "zope.*",
+]
+ignore_missing_imports = true

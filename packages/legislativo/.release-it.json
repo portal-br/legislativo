@@ -1,14 +1,14 @@
 {
   "plugins": {
-    "../../core/packages/scripts/prepublish.js": {}
+    "../../frontend/core/packages/scripts/prepublish.js": {}
   },
   "hooks": {
     "after:bump": [
       "uvx towncrier build --draft --yes --version ${version} > .changelog.draft",
       "uvx towncrier build --yes --version ${version}",
-      "cp ../../README.md ./ && cp CHANGELOG.md ../../CHANGELOG.md",
-      "python3 -c 'import json; data = json.load(open(\"../../package.json\")); data[\"version\"] = \"${version}\"; json.dump(data, open(\"../../package.json\", \"w\"), indent=2)'",
-      "git add ../../CHANGELOG.md ../../package.json"
+      "cp ../../frontend/README.md ./ && cp CHANGELOG.md ../../frontend/CHANGELOG.md",
+      "python3 -c 'import json; data = json.load(open(\"../../frontend/package.json\")); data[\"version\"] = \"${version}\"; json.dump(data, open(\"../../frontend/package.json\", \"w\"), indent=2)'",
+      "git add ../../frontend/CHANGELOG.md ../../frontend/package.json"
     ],
     "after:release": "rm .changelog.draft README.md"
   },

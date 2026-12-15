@@ -1,38 +1,24 @@
 [project]
-name = "portalbrasil.legislativo"
+name = "project"
 dynamic = ["version"]
-description = "Portal Modelo: Ferramenta de portais para casas do legislativo brasileiro"
-readme = "README.md"
-license = "GPL-2.0-only"
+description = "Projeto backend do Portal Modelo: site de desenvolvimento, constraints e imagens de contêiner."
 requires-python = "==3.14.*"
 authors = [
     { name = "PloneGov-BR", email = "gov@plone.org.br" },
 ]
-keywords = [
-    "CMS",
-    "Plone",
-    "Python",
-]
 classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Environment :: Web Environment",
+    "Private :: Do Not Upload",
     "Framework :: Plone",
     "Framework :: Plone :: 6.2",
-    "Framework :: Plone :: Addon",
-    "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
+    # The version of Plone: `repoplone deps upgrade backend` updates it here
     "Products.CMFPlone==6.2.3",
-    "plone.api",
+    "portalbrasil.legislativo",
     "plone.restapi",
     "plone.volto",
-    "plone.formblock[honeypot]==1.0.0a4",
-    "plonegovbr.brfields==1.0.0b1",
-    "plonegovbr.socialmedia>=3.1.0",
-    "sc-voltolighttheme==1.0.0a16",
-    "plone.exportimport>=2.2.0",
 ]
 
 [dependency-groups]
@@ -53,15 +39,23 @@ container = [
     "zeo==6.2",
 ]
 
-[project.urls]
-Homepage = "https://github.com/portal-br/legislativo"
-PyPI = "https://pypi.org/project/portalbrasil.legislativo"
-Source = "https://github.com/portal-br/legislativo"
-Tracker = "https://github.com/portal-br/legislativo/issues"
-
 
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/project/__init__.py"
+
+[tool.hatch.build]
+strict-naming = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/project"]
 
 [tool.uv]
 managed = true
@@ -522,62 +516,10 @@ constraint-dependencies = [
     "zope.viewlet==6.0",
 ]
 
-[tool.hatch.version]
-path = "src/portalbrasil/legislativo/__init__.py"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
-[tool.hatch.build]
-strict-naming = true
-
-[tool.hatch.build.targets.sdist]
-exclude = [
-  "/.github",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/portalbrasil"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/portal-br/legislativo/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "Funcionalidade"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Correção de Bug"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Interno"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentação"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Teste"
-showcontent = true
+[tool.uv.sources]
+# O add-on vem de packages/. Localmente ele é instalado em modo editável; as
+# imagens o instalam com `--no-editable`.
+"portalbrasil.legislativo" = { path = "../packages/portalbrasil.legislativo", editable = true }
 
 [tool.ruff]
 target-version = "py313"
@@ -631,49 +573,6 @@ preview = true
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "RUF001", "S101"]
 
-[tool.check-manifest]
-ignore = [
-    ".editorconfig",
-    ".flake8",
-    "dependabot.yml",
-]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.coverage.run]
-source_pkgs = ["portalbrasil.legislativo", "tests"]
-branch = true
-parallel = true
-omit = [
-  "src/portalbrasil/legislativo/locales/*.py",
-]
-
-[tool.mypy]
-python_version = "3.14"
-strict = true
-mypy_path = "src"
-explicit_package_bases = true
-namespace_packages = true
-files = ["src"]
-# Zope and Plone base classes (layers, services, tools, browser layers) come
-# from packages without type information, so subclassing them means
-# subclassing Any.
-disallow_subclassing_any = false
-
-[[tool.mypy.overrides]]
-# Zope and Plone packages ship neither inline types nor a py.typed marker,
-# and no stub packages exist for them.
-module = [
-  "AccessControl.*",
-  "App.*",
-  "OFS.*",
-  "Products.*",
-  "Testing.*",
-  "ZPublisher.*",
-  "plone.*",
-  "transaction.*",
-  "zExceptions.*",
-  "zope.*",
-]
-ignore_missing_imports = true

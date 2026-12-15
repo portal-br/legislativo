@@ -2,7 +2,7 @@
 #     https://tech.davis-hansson.com/p/make/
 SHELL:=bash
 .ONESHELL:
-.SHELLFLAGS:=-xeu -o pipefail -O inherit_errexit -c
+.SHELLFLAGS:=-eu -o pipefail -c
 .SILENT:
 .DELETE_ON_ERROR:
 MAKEFLAGS+=--warn-undefined-variables
@@ -23,24 +23,35 @@ ifeq (, $(shell which $(UV) ))
   $(error "UV=$(UV) not found in $(PATH)")
 endif
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
-IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
-IMAGE_NAME_SEPARATOR := -
-IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
+# Settings of the repository, from repository.toml
+include ../repoplone.mk
+# This folder is the `backend` app
+APP := .apps[] | select(.name == "backend")
+# The add-on the app installs
+ADDON := .packages[] | select(.apps | index("backend"))
 
 IMAGE_TAG=latest
-IMAGE_NAME=$(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:$(IMAGE_TAG)
+IMAGE_NAME := $(call setting,$(APP) | .image_name)
+IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
+
+BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
+REPOSITORY_FOLDER=$(realpath $(BACKEND_FOLDER)/..)
+
+# The settings give absolute paths
+ADDON_NAME := $(call setting,$(ADDON) | .name)
+ADDON_FOLDER := $(call setting,$(ADDON) | .path)
 
 PLONE_SITE_ID=Plone
-BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-PYTHON_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.python_version')
-PLONE_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.base_package_version')
-BASE_CONTENT_FOLDER := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.code_path')/setuphandlers/basecontent
-EXAMPLE_CONTENT_FOLDER := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.code_path')/distributions/legislativo/content
-PACKAGE_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.name')
+PYTHON_VERSION := $(call setting,$(ADDON) | .python_version)
+PLONE_VERSION := $(call setting,$(APP) | .base_package_version)
+BASE_CONTENT_FOLDER := $(call setting,$(ADDON) | .code_path)/setuphandlers/basecontent
+EXAMPLE_CONTENT_FOLDER := $(call setting,$(ADDON) | .code_path)/distributions/legislativo/content
+PACKAGE_NAME := $(call setting,$(ADDON) | .name)
 
-
-VENV_FOLDER=$(BACKEND_FOLDER)/.venv
+# The virtual environment is at the root of the repository, so the tests of
+# the add-on and of the backend project run in the same environment
+VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
+export UV_PROJECT_ENVIRONMENT=$(VENV_FOLDER)
 export VIRTUAL_ENV=$(VENV_FOLDER)
 BIN_FOLDER=$(VENV_FOLDER)/bin
 
@@ -63,6 +74,7 @@ debug-settings:  ## Debug settings
 	@echo "PYTHON_VERSION: $(PYTHON_VERSION)"
 	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "PACKAGE_NAME: $(PACKAGE_NAME)"
+	@echo "ADDON_FOLDER: $(ADDON_FOLDER)"
 	@echo "EXAMPLE_CONTENT_FOLDER: $(EXAMPLE_CONTENT_FOLDER)"
 	@echo "BASE_CONTENT_FOLDER: $(BASE_CONTENT_FOLDER)"
 	@echo "IMAGE_NAME: $(IMAGE_NAME)"
@@ -83,7 +95,7 @@ config: instance/etc/zope.ini
 .PHONY: update-constraints
 update-constraints: ## Update backend constraints
 	@echo "$(GREEN)==> Update backend constraints$(RESET)"
-	@uvx repoplone deps constraints
+	@$(REPOPLONE) deps constraints
 
 .PHONY: sync
 sync: update-constraints ## Sync project dependencies
@@ -96,7 +108,7 @@ install: sync config ## Install Plone and dependencies
 .PHONY: clean
 clean: ## Clean installation and instance
 	@echo "$(RED)==> Cleaning environment and build$(RESET)"
-	@rm -rf $(VENV_FOLDER) pyvenv.cfg .installed.cfg instance/etc .venv .pytest_cache .ruff_cache constraints* requirements*
+	@rm -rf $(VENV_FOLDER) pyvenv.cfg .installed.cfg instance/etc .pytest_cache .ruff_cache constraints* requirements*
 
 .PHONY: remove-data
 remove-data: ## Remove all content
@@ -139,18 +151,22 @@ update-example-content: $(VENV_FOLDER) ## Export example content inside package
 .PHONY: lint
 lint: ## Check and fix code base according to Plone standards
 	@echo "$(GREEN)==> Lint codebase$(RESET)"
-	@uvx ruff@latest check --fix --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx pyroma@latest -d .
-	@uvx check-python-versions@latest .
-	@uvx zpretty@latest --check src
-	@uv run mypy src
+	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
+		(cd $$folder && \
+			uvx ruff@latest check --fix . && \
+			uvx ruff@latest format --check .) || exit 1; \
+	done
+	@cd $(ADDON_FOLDER) && uvx pyroma@latest -d . && uvx check-python-versions@latest . && uvx zpretty@latest --check src && $(BIN_FOLDER)/mypy src
 
 .PHONY: format
 format: ## Check and fix code base according to Plone standards
 	@echo "$(GREEN)==> Format codebase$(RESET)"
-	@uvx ruff@latest check --select I --fix --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx ruff@latest format --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx zpretty@latest -i src
+	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
+		(cd $$folder && \
+			uvx ruff@latest check --select I --fix . && \
+			uvx ruff@latest format .) || exit 1; \
+	done
+	@cd $(ADDON_FOLDER) && uvx zpretty@latest -i src
 
 ############################################
 # i18n
@@ -158,28 +174,38 @@ format: ## Check and fix code base according to Plone standards
 .PHONY: i18n
 i18n: $(VENV_FOLDER) ## Update locales
 	@echo "$(GREEN)==> Updating locales$(RESET)"
-	@uv run python -m $(PACKAGE_NAME).locales
+	@cd $(ADDON_FOLDER) && $(BIN_FOLDER)/python -m $(PACKAGE_NAME).locales
 
 ############################################
 # Tests
 ############################################
 .PHONY: test
-test: $(VENV_FOLDER) ## run tests
-	@uv run pytest
+test: test-addon test-project ## Run the tests of the add-on and of the backend project
+
+.PHONY: test-addon
+test-addon: $(VENV_FOLDER) ## Run the tests of the add-on
+	@echo "$(GREEN)==> Test $(ADDON_NAME)$(RESET)"
+	@cd $(ADDON_FOLDER) && $(BIN_FOLDER)/pytest
+
+.PHONY: test-project
+test-project: $(VENV_FOLDER) ## Run the tests of the backend project
+	@echo "$(GREEN)==> Test the backend project$(RESET)"
+	@cd $(BACKEND_FOLDER) && $(BIN_FOLDER)/pytest
 
 .PHONY: test-coverage
-test-coverage: $(VENV_FOLDER) ## run tests with coverage
-	@uv run pytest --cov=$(PACKAGE_NAME) --cov-report term-missing
+test-coverage: $(VENV_FOLDER) ## Run the tests of the add-on with coverage
+	@cd $(ADDON_FOLDER) && $(BIN_FOLDER)/pytest --cov=$(PACKAGE_NAME) --cov-report term-missing
 
 ############################################
 # Container images
 ############################################
+# The images build from the repository root, which holds the add-on in packages/
 .PHONY: build-image
 build-image:  ## Build Docker Images
 	@echo "$(GREEN)==> Building $(IMAGE_NAME_PREFIX)-backend:$(IMAGE_TAG) $(RESET)"
-	@docker build . --platform linux/amd64 -t $(IMAGE_NAME_PREFIX)-backend:$(IMAGE_TAG) --progress plain -f Dockerfile --build-arg PYTHON_VERSION=$(PYTHON_VERSION)
+	@docker build $(REPOSITORY_FOLDER) --platform linux/amd64 -t $(IMAGE_NAME_PREFIX)-backend:$(IMAGE_TAG) --progress plain -f $(BACKEND_FOLDER)/Dockerfile --build-arg PYTHON_VERSION=$(PYTHON_VERSION)
 	@echo "$(GREEN)==> Building $(IMAGE_NAME_PREFIX)-demo:$(IMAGE_TAG) $(RESET)"
-	@docker build .  --platform linux/amd64 --pull=false -t $(IMAGE_NAME_PREFIX)-demo:$(IMAGE_TAG) -f Dockerfile.demo --build-arg IMAGE_TAG=$(IMAGE_TAG) --build-arg SEED=$(SEED)
+	@docker build $(REPOSITORY_FOLDER) --platform linux/amd64 --pull=false -t $(IMAGE_NAME_PREFIX)-demo:$(IMAGE_TAG) -f $(BACKEND_FOLDER)/Dockerfile.demo --build-arg IMAGE_TAG=$(IMAGE_TAG) --build-arg SEED=$(SEED)
 
 
 ############################################
@@ -191,7 +217,7 @@ acceptance-backend-start: ## Start backend acceptance server
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images
-	@docker build . -t $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend-acceptance:$(IMAGE_TAG) -f Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION) --build-arg PYTHON_VERSION=$(PYTHON_VERSION)
+	@docker build $(REPOSITORY_FOLDER) -t $(IMAGE_NAME_PREFIX)-backend-acceptance:$(IMAGE_TAG) -f $(BACKEND_FOLDER)/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION) --build-arg PYTHON_VERSION=$(PYTHON_VERSION)
 
 ############################################
 # Plone CLI

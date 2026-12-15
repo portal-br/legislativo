@@ -19,16 +19,22 @@ GREEN=`tput setaf 2`
 RESET=`tput sgr0`
 YELLOW=`tput setaf 3`
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+# Settings of the repository, from repository.toml
+include ../repoplone.mk
+# $(call app,<app name>,<key>): one value of an app
+app = $(call setting,.apps[] | select(.name == "$(1)") | .$(2))
 
-VOLTO_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.volto_version')
-PLONE_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.base_package_version')
+# The repository root: the images build from there, with packages/ in context
+REPOSITORY_FOLDER=$(realpath $(CURRENT_DIR)/..)
+
+VOLTO_VERSION := $(call app,frontend,volto_version)
+PLONE_VERSION := $(call app,backend,base_package_version)
 
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
 
-ADDON_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.name')
-IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
+ADDON_NAME := $(call setting,.packages[] | select(.apps | index("frontend")) | .name)
+IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
 IMAGE_NAME_SEPARATOR := -
 IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
 
@@ -148,14 +154,15 @@ acceptance-backend-start: ## Start backend acceptance server
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
 	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
 
+# Playwright tests, in acceptance/tests, against the acceptance backend
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+acceptance-test: ## Start Playwright in interactive mode
+	pnpm test:acceptance:ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-test: ## Run Playwright tests in headless mode for CI
+	CI=1 pnpm test:acceptance
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
-	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME):$(IMAGE_TAG) -f Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@DOCKER_BUILDKIT=1 docker build $(REPOSITORY_FOLDER) -t $(IMAGE_NAME):$(IMAGE_TAG) -f $(CURRENT_DIR)/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)

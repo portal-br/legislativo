@@ -2,15 +2,20 @@
 ARG VOLTO_VERSION=latest
 FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
+# The image builds from the root of the repository (`docker build . -f
+# frontend/Dockerfile`). The add-on is copied next to the workspace, in
+# packages/, so the paths of the workspace and of the lock file are rewritten
+# from `../packages/` to `packages/` before the install.
 COPY --chown=node packages/legislativo /app/packages/legislativo
-COPY --chown=node volto.config.js /app/
-COPY --chown=node package.json /app/package.json.temp
-COPY --chown=node mrs.developer.json /app/
-COPY --chown=node pnpm-workspace.yaml /app/
-COPY --chown=node pnpm-lock.yaml /app/pnpm-lock.yaml
+COPY --chown=node frontend/volto.config.js /app/
+COPY --chown=node frontend/package.json /app/package.json.temp
+COPY --chown=node frontend/mrs.developer.json /app/
+COPY --chown=node frontend/pnpm-workspace.yaml /app/
+COPY --chown=node frontend/pnpm-lock.yaml /app/pnpm-lock.yaml
 
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
+    sed -i -e 's#\.\./packages/#packages/#' -e 's#\.\./\.\./frontend/core/#../../core/#' pnpm-workspace.yaml pnpm-lock.yaml
     python3 -c "import json; orig_data = json.load(open('package.json.temp')); orig_deps = orig_data['dependencies']; data = json.load(open('package.json')); data['dependencies'].update(orig_deps); json.dump(data, open('package.json', 'w'), indent=2)"
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
