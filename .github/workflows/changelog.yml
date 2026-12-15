@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  base-branch: main
+  BASE_BRANCH: main
 
 permissions:
   contents: read

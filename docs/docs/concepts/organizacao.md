@@ -12,10 +12,10 @@ myst:
 O repositório reúne o backend, o frontend, a documentação e os arquivos de implantação do Portal Modelo.
 
 `backend/`
-:   Aplicação Plone: o projeto `project`, com as dependências, as constraints e a imagem do backend. Instala o pacote `portalbrasil.legislativo`.
+:   Aplicação Plone: o projeto `project`, com as dependências, as restrições de versão e a imagem do backend. Instala o pacote `portalbrasil.legislativo`.
 
 `frontend/`
-:   Aplicação Volto: o workspace do pnpm, o Volto em `core`, os testes de aceitação com Playwright e a imagem do frontend. Instala o add-on `@portalbrasil/legislativo`.
+:   Aplicação Volto: a configuração de pacotes do pnpm, o Volto em `core`, os testes de aceitação com Playwright e a imagem do frontend. Instala o add-on `@portalbrasil/legislativo`.
 
 `packages/portalbrasil.legislativo/`
 :   Pacote Python `portalbrasil.legislativo`: distribuição, perfis, serviços da API e testes.
