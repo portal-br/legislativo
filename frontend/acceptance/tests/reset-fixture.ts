@@ -13,10 +13,11 @@ function getDefaultApiURL() {
 
 const ROBOT_HEADERS = { Accept: 'text/xml', 'content-type': 'text/xml' };
 
-// The acceptance backend is started with the `VOLTO_ROBOT_TESTING` layer
-// (see `backend`'s `acceptance-backend-start`), so we reset the ZODB to that
-// layer's baseline between tests via RobotRemote.
-const TESTING_LAYER = 'plone.app.robotframework.testing.VOLTO_ROBOT_TESTING';
+// The acceptance backend is started with the package's `ACCEPTANCE_TESTING`
+// layer, a site created by the `portalmodelo` distribution (see `backend`'s
+// `acceptance-backend-start`), so we reset the ZODB to that layer's baseline
+// between tests via RobotRemote.
+const TESTING_LAYER = 'portalbrasil.legislativo.testing.ACCEPTANCE_TESTING';
 
 const SETUP_BODY = `<?xml version="1.0"?><methodCall><methodName>run_keyword</methodName><params><param><value><string>remote_zodb_setup</string></value></param><param><value><array><data><value><string>${TESTING_LAYER}</string></value></data></array></value></param></params></methodCall>`;
 

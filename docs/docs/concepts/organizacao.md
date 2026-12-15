@@ -4,7 +4,7 @@ myst:
     "description": "Como o repositório do Portal Modelo está organizado"
     "property=og:description": "Como o repositório do Portal Modelo está organizado"
     "property=og:title": "Organização do projeto"
-    "keywords": "Plone, Volto, PortalBrasil: Legislativo, PortalBrasil: Intranet, organização"
+    "keywords": "Plone, Volto, PortalBrasil: Legislativo, organização"
 ---
 
 # Organização do projeto
@@ -28,20 +28,6 @@ O repositório reúne o backend, o frontend, a documentação e os arquivos de i
 
 `docker-compose*.yml`
 :   Stacks do Docker Compose para demonstração, produção e desenvolvimento.
-
-## Relação com o PortalBrasil: Intranet
-
-O Portal Modelo e o [PortalBrasil: Intranet](https://github.com/portal-br/intranet) são gerados pelo mesmo template do [Cookieplone](https://github.com/plone/cookieplone) e compartilham a mesma forma em várias partes, adaptadas a cada projeto:
-
-- a fábrica de sites e os utilitários de criação de site;
-- os serviços `@sites` e `@system` da API;
-- a ferramenta de migração, que informa a versão do pacote e dos perfis;
-- os perfis `base` e `cmfdependencies`;
-- a camada de testes e a estrutura da suíte de testes;
-- os workflows de integração contínua.
-
-O código é copiado e adaptado, não compartilhado como dependência: cada projeto evolui no seu ritmo.
-O que é específico do Portal Modelo — a distribuição `portalmodelo`, o conteúdo de exemplo, o fluxo de trabalho público e a visão de arquivo — existe só aqui.
 
 ## Tema
 

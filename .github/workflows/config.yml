@@ -121,6 +121,8 @@ jobs:
               - 'backend/**'
               - 'frontend/**'
               - 'packages/**'
+              - 'repoplone.mk'
+              - 'repository.toml'
             cache:
               - 'devops/varnish/**'
               - '.github/workflows/varnish*'

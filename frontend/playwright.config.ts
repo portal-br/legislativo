@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Acceptance tests run against a Plone acceptance backend (RobotRemote enabled)
-// and a running Aurora frontend. This config is intentionally separate from any
+// and a running Volto frontend. This config is intentionally separate from any
 // visual-regression setup and lives next to the acceptance tests.
 export default defineConfig({
   testDir: 'acceptance/tests',

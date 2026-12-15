@@ -31,7 +31,9 @@ VOLTO_VERSION := $(call app,frontend,volto_version)
 PLONE_VERSION := $(call app,backend,base_package_version)
 
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
-DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
+
+# The acceptance backend, as the Playwright tests reach it
+API_PATH ?= http://127.0.0.1:55001/plone
 
 ADDON_NAME := $(call setting,.packages[] | select(.apps | index("frontend")) | .name)
 IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
@@ -146,22 +148,28 @@ acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
 
+# The acceptance backend is the backend project's, with the add-on and the
+# RobotRemote layer that the Playwright tests reset between tests.
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	docker run -it --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
+
+.PHONY: install-acceptance
+install-acceptance: ## Install the Playwright browsers used by the acceptance tests
+	pnpm exec playwright install --with-deps chromium
 
 # Playwright tests, in acceptance/tests, against the acceptance backend
 .PHONY: acceptance-test
-acceptance-test: ## Start Playwright in interactive mode
-	pnpm test:acceptance:ui
+acceptance-test: ## Start the acceptance tests in interactive (UI) mode
+	API_PATH="$(API_PATH)" pnpm exec playwright test --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run Playwright tests in headless mode for CI
-	CI=1 pnpm test:acceptance
+ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
+	API_PATH="$(API_PATH)" PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test --reporter=list,html
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
