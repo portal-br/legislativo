@@ -51,7 +51,7 @@ jobs:
 
   release:
     name: "Frontend: Build and publish container image"
-    uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
+    uses: ./.github/workflows/container-image-build-push.yml
     needs:
       - code-analysis
       - i18n
@@ -63,7 +63,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the root of the repository, which holds the
+      # add-on in packages/ that the frontend installs.
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: |
         VOLTO_VERSION=${{ inputs.volto-version }}
       push: ${{ github.event_name != 'pull_request' }}
@@ -83,10 +86,10 @@ jobs:
     steps:
       - name: Write report
         run: |
-          echo '# Workflow Report' >> $GITHUB_STEP_SUMMARY
-          echo '| Job ID | Conclusion |' >> $GITHUB_STEP_SUMMARY
-          echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
-          echo '| code-analysis | ${{ needs.code-analysis.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| i18n | ${{ needs.i18n.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| unit | ${{ needs.unit.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| release | ${{ needs.release.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '# Workflow Report' >> "$GITHUB_STEP_SUMMARY"
+          echo '| Job ID | Conclusion |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | --- |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| code-analysis | ${{ needs.code-analysis.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| i18n | ${{ needs.i18n.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| unit | ${{ needs.unit.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| release | ${{ needs.release.result }} |' >> "$GITHUB_STEP_SUMMARY"

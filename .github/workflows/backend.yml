@@ -25,15 +25,31 @@ on:
 
 jobs:
 
+  # `make lint` checks the backend project and the add-on in packages/, with
+  # the environment that `make install` creates at the root of the repository.
   lint:
     name: "Backend: Lint"
-    uses: plone/meta/.github/workflows/backend-lint.yml@2.x
-    with:
-      python-version: ${{ inputs.python-version }}
-      plone-version: ${{ inputs.plone-version }}
-      working-directory: ${{ inputs.working-directory }}
-      check-typing: true
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
+      - name: Setup codebase
+        uses: plone/meta/.github/actions/setup_backend_uv@2.x
+        with:
+          python-version: ${{ inputs.python-version }}
+          plone-version: ${{ inputs.plone-version }}
+          working-directory: ${{ inputs.working-directory }}
+
+      - name: Lint
+        run: make lint
+
+  # `make test` runs the tests of the add-on and of the backend project
   test:
     name: "Backend: Test"
     uses: plone/meta/.github/workflows/backend-pytest.yml@2.x
@@ -50,9 +66,11 @@ jobs:
       plone-version: ${{ inputs.plone-version }}
       working-directory: ${{ inputs.working-directory }}
 
+  # The images build from the root of the repository, which holds the add-on
+  # in packages/ that the backend project installs.
   release:
     name: "Backend: Build and publish Container Image"
-    uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
+    uses: ./.github/workflows/container-image-build-push.yml
     needs:
       - lint
       - test
@@ -64,7 +82,8 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: |
         PYTHON_VERSION=${{ inputs.python-version }}
       push: ${{ github.event_name != 'pull_request' }}
@@ -73,8 +92,8 @@ jobs:
       password: ${{ secrets.GITHUB_TOKEN }}
 
   release-demo:
-    name: "Backend: Build and publish Container Image"
-    uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
+    name: "Backend: Build and publish Demo Container Image"
+    uses: ./.github/workflows/container-image-build-push.yml
     needs:
       - release
     permissions:
@@ -84,8 +103,8 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: demo
-      dockerfile: Dockerfile.demo
-      working-directory: ${{ inputs.working-directory }}
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile.demo
       build-args: |
         IMAGE_TAG=${{ inputs.base-tag }}
       push: ${{ github.event_name != 'pull_request' }}
@@ -106,11 +125,11 @@ jobs:
     steps:
       - name: Write report
         run: |
-          echo '# Workflow Report' >> $GITHUB_STEP_SUMMARY
-          echo '| Job ID | Conclusion |' >> $GITHUB_STEP_SUMMARY
-          echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
-          echo '| lint | ${{ needs.lint.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| test | ${{ needs.test.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| coverage | ${{ needs.coverage.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| release | ${{ needs.release.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| release-demo | ${{ needs.release-demo.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '# Workflow Report' >> "$GITHUB_STEP_SUMMARY"
+          echo '| Job ID | Conclusion |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | --- |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| lint | ${{ needs.lint.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| test | ${{ needs.test.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| coverage | ${{ needs.coverage.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| release | ${{ needs.release.result }} |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| release-demo | ${{ needs.release-demo.result }} |' >> "$GITHUB_STEP_SUMMARY"

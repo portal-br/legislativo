@@ -6,9 +6,15 @@ on:
       - "backend/**"
       - "devops/**"
       - "frontend/**"
+      - "packages/**"
       - ".github/workflows/*.yml"
       - "*.md"
       - "*.toml"
+      - "repoplone.mk"
+      - "Makefile"
+      - ".dockerignore"
+      - ".eslintrc.js"
+      - ".prettierrc"
       - "docker-compose*"
       - "docs/**"
 
@@ -53,6 +59,15 @@ jobs:
     permissions:
       contents: read
       packages: write
+
+  acceptance:
+    uses: ./.github/workflows/acceptance.yml
+    needs:
+        - config
+    with:
+        node-version: ${{ needs.config.outputs.node-version }}
+        python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.acceptance == 'true' }}
 
   storybook:
     name: "Storybook"
@@ -101,6 +116,7 @@ jobs:
       - backend
       - frontend
       - docs
+      - acceptance
       - storybook
       - deploy-docs
     steps:
@@ -113,5 +129,6 @@ jobs:
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

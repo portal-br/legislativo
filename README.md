@@ -105,10 +105,11 @@ Para parar a stack, use `make stack-stop`; para removê-la junto com os dados, `
 
 ## Estrutura do Projeto 🏗️
 
-Este monorepositório é composto por três seções: `backend`, `frontend` e `docs`.
+Este monorepositório é composto por duas aplicações, os add-ons que elas instalam e a documentação: `backend`, `frontend`, `packages` e `docs`.
 
-- **backend**: Contém a API e a instalação do Plone, gerenciada com `uv`, e o pacote `portalbrasil.legislativo`, com a distribuição `portalmodelo`.
-- **frontend**: Contém o add-on do Volto `@portalbrasil/legislativo`, escrito em TypeScript.
+- **backend**: Aplicação Plone, gerenciada com `uv`, que instala o pacote `portalbrasil.legislativo` e gera a imagem do backend.
+- **frontend**: Aplicação Volto, em TypeScript, que instala o add-on `@portalbrasil/legislativo` e gera a imagem do frontend.
+- **packages**: Os add-ons. `portalbrasil.legislativo` é o pacote Python, com a distribuição `portalmodelo`; `legislativo` é o add-on do Volto, `@portalbrasil/legislativo`. Cada um tem sua pasta `news` e sua configuração do towncrier.
 - **docs**: Contém a documentação do projeto, em português do Brasil.
 
 ### Por que essa estrutura? 🤔

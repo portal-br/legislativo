@@ -3,21 +3,15 @@ ARG PYTHON_VERSION=undefined
 ARG PLONE_VERSION=6.2.1
 FROM plone/server-builder:uv-${PYTHON_VERSION} AS builder
 
-# Install project dependencies based on uv.lock and pyproject.toml
+# The image builds from the root of the repository (`docker build . -f
+# backend/Dockerfile.acceptance`): the backend project installs the add-on from
+# packages/ through a path source, so the add-on is copied next to the project.
+COPY packages/portalbrasil.legislativo /src/packages/portalbrasil.legislativo
+COPY backend /src/backend
+WORKDIR /src/backend
+
+# Install project dependencies and the add-on, based on uv.lock and pyproject.toml
 # We expect pyproject.toml to have an entry cointainer inside [dependency-groups]
-RUN --mount=type=cache,target=/root/.cache \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync \
-        --locked \
-        --no-dev \
-        --group container \
-        --no-install-project
-
-COPY . /src
-WORKDIR /src
-
-# Install package
 RUN --mount=type=cache,target=/root/.cache \
     uv sync \
         --locked \

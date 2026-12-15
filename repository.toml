@@ -1,3 +1,5 @@
+spec_version = "2"
+
 [repository]
 name = "Portal Modelo"
 changelog = "CHANGELOG.md"
@@ -10,23 +12,50 @@ compose = ["docker-compose.yml", "docker-compose-demo.yml"]
 section = "Projeto"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "portalbrasil.legislativo"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
-code_path = "src/portalbrasil/legislativo"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
 base_package = "Products.CMFPlone"
-publish = true
+changelog_package = "portalbrasil.legislativo"
 
-[frontend.package]
-name = "@portalbrasil/legislativo"
-path = "frontend/packages/legislativo"
-code_path = "src"
-changelog = "frontend/packages/legislativo/CHANGELOG.md"
-towncrier_settings = "frontend/packages/legislativo/towncrier.toml"
+[[app]]
+name = "frontend"
+type = "node-volto"
+path = "frontend"
 base_package = "@plone/volto"
-publish = true
+changelog_package = "@portalbrasil/legislativo"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "portalbrasil.legislativo"
+path = "packages/portalbrasil.legislativo"
+code_path = "src/portalbrasil/legislativo"
+changelog = "packages/portalbrasil.legislativo/CHANGELOG.md"
+# Keep the headings of the repository changelog
+towncrier.section = "Backend"
+towncrier.settings = "packages/portalbrasil.legislativo/pyproject.toml"
+apps = ["backend"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
+name = "@portalbrasil/legislativo"
+path = "packages/legislativo"
+code_path = "src"
+changelog = "packages/legislativo/CHANGELOG.md"
+towncrier.section = "Frontend"
+towncrier.settings = "packages/legislativo/towncrier.toml"
+apps = ["frontend"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "project"

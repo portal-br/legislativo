@@ -27,3 +27,4 @@ Stylelint
 Theme
 Windows
 [Ww]orkflows?
+Playwright

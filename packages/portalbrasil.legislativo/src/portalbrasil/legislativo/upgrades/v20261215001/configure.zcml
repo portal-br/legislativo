@@ -1,0 +1,18 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="portalbrasil.legislativo:base"
+      source="20261202001"
+      destination="20261215001"
+      >
+    <genericsetup:upgradeStep
+        title="Upgrade the Plone core profile to Plone 6.2.4"
+        description="Runs the pending steps of Products.CMFPlone:plone when the site records its version."
+        handler=".upgrade_core"
+        />
+  </genericsetup:upgradeSteps>
+
+</configure>

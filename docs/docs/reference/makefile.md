@@ -49,3 +49,16 @@ Para ver a lista atualizada, rode `make help`.
 | `acceptance-images-build` | Gera as imagens usadas nos testes de aceitação. |
 | `acceptance-containers-start` | Inicia os contêineres de aceitação. |
 | `acceptance-containers-stop` | Para os contêineres de aceitação. |
+
+## Testes de aceitação
+
+Os testes de aceitação usam o Playwright e ficam em `frontend/acceptance/tests`.
+Rode cada alvo num terminal separado:
+
+| Alvo | Descrição |
+|---|---|
+| `acceptance-backend-start` | Inicia o backend de aceitação em `http://localhost:55001/plone`, com o pacote `portalbrasil.legislativo` instalado. |
+| `acceptance-frontend-dev-start` | Inicia o frontend apontando para o backend de aceitação. |
+| `acceptance-test` | Abre o Playwright em modo interativo. |
+
+O CI roda os mesmos testes sem interface gráfica, com o frontend em modo de produção.

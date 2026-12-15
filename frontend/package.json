@@ -20,18 +20,20 @@
     "i18n": "pnpm --filter @portalbrasil/legislativo i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @portalbrasil/legislativo exec vitest",
     "check-ts": "pnpm --filter @portalbrasil/legislativo check-ts",
-    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier": "prettier --check 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier:fix": "prettier --write 'packages/**/src/**/*.{js,jsx,ts,tsx}' ",
-    "stylelint": "stylelint 'packages/**/src/**/*.{css,scss,less}' --allow-empty-input",
-    "stylelint:fix": "stylelint 'packages/**/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --resolve-plugins-relative-to . --max-warnings=0 '../packages/legislativo/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --resolve-plugins-relative-to . --fix '../packages/legislativo/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/legislativo/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/legislativo/src/**/*.{js,jsx,ts,tsx}' ",
+    "stylelint": "stylelint '../packages/legislativo/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint '../packages/legislativo/src/**/*.{css,scss,less}' --fix --allow-empty-input",
     "dry-release": "pnpm --filter @portalbrasil/legislativo dry-release",
     "release": "pnpm --filter @portalbrasil/legislativo release",
     "release-major-alpha": "pnpm --filter @portalbrasil/legislativo release-major-alpha",
     "release-alpha": "pnpm --filter @portalbrasil/legislativo release-alpha",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
-    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook"
+    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
   },
   "dependencies": {
     "@plone/volto": "workspace:*",
@@ -39,6 +41,7 @@
     "@portalbrasil/legislativo": "workspace:*"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "mrs-developer": "^2.2.0"
   },
   "pnpm": {
