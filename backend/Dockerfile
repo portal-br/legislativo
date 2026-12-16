@@ -16,6 +16,7 @@ RUN --mount=type=cache,target=/root/.cache \
         --locked \
         --no-dev \
         --no-group test \
+        --no-group docs \
         --group container \
         --no-editable
 

@@ -1,0 +1,1 @@
+A documentação passa a usar o ambiente virtual na raiz do repositório: suas dependências viram o grupo `docs` do `backend/pyproject.toml`, instalado por padrão, e `docs/pyproject.toml` e `docs/uv.lock` são removidos. @ericof
