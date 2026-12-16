@@ -5,7 +5,7 @@ from zope.i18nmessageid import MessageFactory
 import logging
 
 
-__version__ = "4.0.0a7"
+__version__ = "4.0.0a8"
 
 PACKAGE_NAME = "portalbrasil.legislativo"
 DEFAULT_PROFILE = f"{PACKAGE_NAME}:base"

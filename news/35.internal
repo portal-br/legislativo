@@ -1,1 +1,0 @@
-Substitui os testes de aceitação do Cypress por Playwright, em `frontend/acceptance`, e atualiza o workspace do frontend para o novo layout. @ericof

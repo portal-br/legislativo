@@ -1,1 +1,0 @@
-Converte o repositório para o layout do repoplone 2.x: os add-ons passam a viver em `packages/`, e `backend/` e `frontend/` viram as aplicações que os instalam e constroem as imagens, a partir da raiz do repositório. @ericof

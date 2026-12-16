@@ -1,1 +1,0 @@
-Move o pacote Python para `packages/portalbrasil.legislativo`, no layout do repoplone 2.x; a aplicação `backend` passa a instalá-lo a partir dali. @ericof

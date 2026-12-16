@@ -1,6 +1,46 @@
 # Mudanças
 
 <!-- towncrier release notes start -->
+## 4.0.0a8 (2026-12-16)
+
+### Backend
+
+
+#### Correção de Bug
+
+- Desabilita a validação do CMFEditions que impede o versionamento de Arquivos e Imagens maiores que 25 MiB, que fazia qualquer edição, inclusive só renomear, falhar com `FileTooLargeToVersionError`. Sites novos têm a validação desabilitada na instalação, e os sites existentes recebem o ajuste no passo de atualização para 20261202001. @ericof [#31](https://github.com/portal-br/legislativo/issues/31) [#31](https://github.com/portal-br/legislativo/issues/31)
+
+
+#### Interno
+
+- Move o pacote Python para `packages/portalbrasil.legislativo`, no layout do repoplone 2.x; a aplicação `backend` passa a instalá-lo a partir dali. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
+- Atualiza o Plone para 6.2.4. O passo de atualização 20261215001 aplica os passos pendentes do perfil do núcleo do Plone nos sites que o registram. @ericof [#34](https://github.com/portal-br/legislativo/issues/34)
+
+### Frontend
+
+#### Interno
+
+- Move o add-on do Volto para `packages/legislativo`, no layout do repoplone 2.x. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
+- Atualiza o Volto para 19.8.3. @ericof [#35](https://github.com/portal-br/legislativo/issues/35)
+
+### Projeto
+
+
+#### Correção de Bug
+
+- Remove o `corepack use` do `Dockerfile` do frontend: ele rodava `pnpm install` de novo na imagem final e quase dobrava o tamanho da imagem. @ericof [#37](https://github.com/portal-br/legislativo/issues/37)
+
+
+#### Interno
+
+- Converte o repositório para o layout do repoplone 2.x: os add-ons passam a viver em `packages/`, e `backend/` e `frontend/` viram as aplicações que os instalam e constroem as imagens, a partir da raiz do repositório. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
+- Substitui os testes de aceitação do Cypress por Playwright, em `frontend/acceptance`, e atualiza o workspace do frontend para o novo layout. @ericof [#35](https://github.com/portal-br/legislativo/issues/35)
+- A documentação passa a usar o ambiente virtual na raiz do repositório: suas dependências viram o grupo `docs` do `backend/pyproject.toml`, instalado por padrão, e `docs/pyproject.toml` e `docs/uv.lock` são removidos. @ericof 
+
+
+#### Teste
+
+- Roda os testes de aceitação com Playwright no CI, contra o backend de aceitação do próprio projeto. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
 ## 4.0.0a7 (2026-11-13)
 
 ### portalbrasil.legislativo

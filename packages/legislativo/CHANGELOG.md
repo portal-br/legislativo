@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 4.0.0-alpha.8 (2026-12-16)
+
+### Interno
+
+- Move o add-on do Volto para `packages/legislativo`, no layout do repoplone 2.x. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
+- Atualiza o Volto para 19.8.3. @ericof [#35](https://github.com/portal-br/legislativo/issues/35)
+
 ## 4.0.0-alpha.7 (2026-11-13)
 
 ### Funcionalidade

@@ -1,1 +1,0 @@
-Remove o `corepack use` do `Dockerfile` do frontend: ele rodava `pnpm install` de novo na imagem final e quase dobrava o tamanho da imagem. @ericof
