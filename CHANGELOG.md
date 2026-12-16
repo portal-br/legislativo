@@ -3,7 +3,7 @@
 <!-- towncrier release notes start -->
 ## 4.0.0a8 (2026-12-16)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Correção de Bug
@@ -16,7 +16,7 @@
 - Move o pacote Python para `packages/portalbrasil.legislativo`, no layout do repoplone 2.x; a aplicação `backend` passa a instalá-lo a partir dali. @ericof [#33](https://github.com/portal-br/legislativo/issues/33)
 - Atualiza o Plone para 6.2.4. O passo de atualização 20261215001 aplica os passos pendentes do perfil do núcleo do Plone nos sites que o registram. @ericof [#34](https://github.com/portal-br/legislativo/issues/34)
 
-### Frontend
+### @portalbrasil/legislativo
 
 #### Interno
 
