@@ -18,12 +18,6 @@ on:
       backend:
         description: "Flag reporting if we should run the backend jobs"
         value: ${{ jobs.config.outputs.backend }}
-      cache:
-        description: "Flag reporting if we should run the cache jobs"
-        value: ${{ jobs.config.outputs.cache }}
-      devops:
-        description: "Flag reporting if we should run the devops jobs"
-        value: ${{ jobs.config.outputs.devops }}
       docs:
         description: "Flag reporting if we should run the docs jobs"
         value: ${{ jobs.config.outputs.docs }}
@@ -61,8 +55,6 @@ jobs:
     outputs:
       acceptance: ${{ steps.filter.outputs.acceptance }}
       backend: ${{ steps.filter.outputs.backend }}
-      cache: ${{ steps.filter.outputs.cache }}
-      devops: ${{ steps.filter.outputs.devops }}
       docs: ${{ steps.filter.outputs.docs }}
       deploy-docs: ${{ steps.filter.outputs.deploy-docs }}
       frontend: ${{ steps.filter.outputs.frontend }}
@@ -123,11 +115,6 @@ jobs:
               - 'packages/**'
               - 'repoplone.mk'
               - 'repository.toml'
-            cache:
-              - 'devops/varnish/**'
-              - '.github/workflows/varnish*'
-            devops:
-              - 'devops/**'
             # A strict superset of `deploy-docs`: the deploy job downloads the
             # artifact this build produces, from the same run. The docs read the
             # version from the backend package, so backend changes rebuild them.
@@ -162,8 +149,6 @@ jobs:
           echo 'storybook-deploy: ${{ steps.vars.outputs.storybook-deploy }}'
           echo 'Paths - acceptance: ${{ steps.filter.outputs.acceptance }}'
           echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
-          echo 'Paths - cache: ${{ steps.filter.outputs.cache }}'
-          echo 'Paths - devops: ${{ steps.filter.outputs.devops }}'
           echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
           echo 'Paths - deploy-docs: ${{ steps.filter.outputs.deploy-docs }}'
           echo 'Paths - frontend: ${{ steps.filter.outputs.frontend }}'

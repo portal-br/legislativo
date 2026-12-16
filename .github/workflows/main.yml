@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - "backend/**"
-      - "devops/**"
       - "frontend/**"
       - "packages/**"
       - ".github/workflows/*.yml"
