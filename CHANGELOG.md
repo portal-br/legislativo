@@ -3,17 +3,17 @@
 <!-- towncrier release notes start -->
 ## 4.0.0a7 (2026-11-13)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Interno
 
 - Atualiza o `sc-voltolighttheme` para 1.0.0a16. A versão não muda o perfil do tema, então não há passo de atualização. @ericof [#23](https://github.com/portal-br/legislativo/issues/23)
-- Atualiza as dependências do backend: `plone.formblock` 1.0.0a4, `plone.exportimport` 2.3.0, `psycopg2` 2.9.13, `relstorage` 4.3.0 e `zeo` 6.2. A versão do perfil base sobe para 20261113001 com um passo nulo, que faz a migração rodar a lista de add-ons. @ericof [#29](https://github.com/portal-br/legislativo/issues/29)
+- Atualiza as dependências do portalbrasil.legislativo: `plone.formblock` 1.0.0a4, `plone.exportimport` 2.3.0, `psycopg2` 2.9.13, `relstorage` 4.3.0 e `zeo` 6.2. A versão do perfil base sobe para 20261113001 com um passo nulo, que faz a migração rodar a lista de add-ons. @ericof [#29](https://github.com/portal-br/legislativo/issues/29)
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 #### Funcionalidade
 
@@ -35,18 +35,18 @@ No significant changes.
 
 ## 4.0.0a6 (2026-11-11)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Interno
 
 - Atualiza `plonegovbr.brfields` para 1.0.0b1, que valida CEP, CNPJ, CPF e telefone com a biblioteca `brutils`. @ericof [#19](https://github.com/portal-br/legislativo/issues/19)
 - Atualiza o `plonegovbr.socialmedia` para 3.1.0. @ericof [#21](https://github.com/portal-br/legislativo/issues/21)
-- Atualiza o Plone para 6.2.3 e o `sc-voltolighttheme` para 1.0.0a15, e as versões fixadas pelas restrições do backend. Adiciona o passo de atualização 20261111001, que executa nos sites existentes os passos pendentes do perfil do Plone (quando o site registra a versão), do `plone.app.querystring`, do `plone.restapi`, do `plone.volto` e do `sc.voltolighttheme`, e passa a ler as versões dos pacotes com `importlib.metadata`, no lugar do `pkg_resources`, que o `setuptools` 84 deixou de fornecer. @ericof [#24](https://github.com/portal-br/legislativo/issues/24)
+- Atualiza o Plone para 6.2.3 e o `sc-voltolighttheme` para 1.0.0a15, e as versões fixadas pelas restrições do portalbrasil.legislativo. Adiciona o passo de atualização 20261111001, que executa nos sites existentes os passos pendentes do perfil do Plone (quando o site registra a versão), do `plone.app.querystring`, do `plone.restapi`, do `plone.volto` e do `sc.voltolighttheme`, e passa a ler as versões dos pacotes com `importlib.metadata`, no lugar do `pkg_resources`, que o `setuptools` 84 deixou de fornecer. @ericof [#24](https://github.com/portal-br/legislativo/issues/24)
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 #### Interno
 
@@ -64,17 +64,17 @@ No significant changes.
 
 ## 4.0.0a5 (2026-10-21)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Correção de Bug
 
 - Atualiza o `sc-voltolighttheme` para 1.0.0a12: os formulários de tema, cabeçalho e rodapé e os perfis de instalação passam a aparecer em português. @ericof [#16](https://github.com/portal-br/legislativo/issues/16)
-- A atualização do site (`@upgrade` ou `@@plone-upgrade`) passa a executar os passos de upgrade do `sc-voltolighttheme`, do `plonegovbr.socialmedia`, do `plone.formblock` e do próprio Portal Modelo; antes, só os add-ons do núcleo do Plone eram atualizados. @ericof 
+- A atualização do site (`@upgrade` ou `@@plone-upgrade`) passa a executar os passos de upgrade do `sc-voltolighttheme`, do `plonegovbr.socialmedia`, do `plone.formblock` e do próprio Portal Modelo; antes, só os add-ons do núcleo do Plone eram atualizados. @ericof
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 #### Correção de Bug
 
@@ -83,7 +83,7 @@ No significant changes.
 
 #### Teste
 
-- Testa a configuração das visões por tipo de conteúdo. @ericof 
+- Testa a configuração das visões por tipo de conteúdo. @ericof
 
 
 
@@ -96,61 +96,61 @@ No significant changes.
 
 ## 4.0.0a4 (2026-10-06)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Breaking
 
-- Atualiza para Plone 6.2.2 e Python 3.14, troca `collective.volto.formsupport` por `plone.formblock` e adota o tema `sc-voltolighttheme`. @ericof 
-- Remove a dependência de `portalbrasil.core`: a distribuição `portalmodelo`, a criação de sites, os serviços `@sites` e `@system` e a ferramenta de migração passam a fazer parte do pacote. @ericof 
+- Atualiza para Plone 6.2.2 e Python 3.14, troca `collective.volto.formsupport` por `plone.formblock` e adota o tema `sc-voltolighttheme`. @ericof
+- Remove a dependência de `portalbrasil.core`: a distribuição `portalmodelo`, a criação de sites, os serviços `@sites` e `@system` e a ferramenta de migração passam a fazer parte do pacote. @ericof
 
 
 #### Funcionalidade
 
-- Adiciona o tipo de conteúdo Galeria, para publicar galerias de fotos. @ericof 
-- Atualiza o conteúdo base, importado em todo site novo, e o conteúdo de exemplo. Adiciona o alvo `update-base-content` para exportar o conteúdo base. @ericof 
-- Define as cores do tema padrão do Portal Modelo: verde, azul e amarelo da bandeira, com a fonte Inter. @ericof 
-- Usa o `simple_publication_workflow` como fluxo de trabalho padrão; arquivos e imagens ficam sem fluxo de trabalho. @ericof 
+- Adiciona o tipo de conteúdo Galeria, para publicar galerias de fotos. @ericof
+- Atualiza o conteúdo base, importado em todo site novo, e o conteúdo de exemplo. Adiciona o alvo `update-base-content` para exportar o conteúdo base. @ericof
+- Define as cores do tema padrão do Portal Modelo: verde, azul e amarelo da bandeira, com a fonte Inter. @ericof
+- Usa o `simple_publication_workflow` como fluxo de trabalho padrão; arquivos e imagens ficam sem fluxo de trabalho. @ericof
 
 
 #### Correção de Bug
 
-- Corrige o nome do domínio dos catálogos de tradução para `portalbrasil.legislativo` e completa a tradução para português do Brasil. @ericof 
+- Corrige o nome do domínio dos catálogos de tradução para `portalbrasil.legislativo` e completa a tradução para português do Brasil. @ericof
 
 
 #### Interno
 
-- Remove o `__init__.py` do namespace `portalbrasil`, que passa a ser um namespace implícito (PEP 420). @ericof 
-- Reorganiza a instalação nos perfis `base`, `cmfdependencies` e `default`: o conteúdo básico do site é importado pelo perfil `default` e o conteúdo de exemplo, pela distribuição. @ericof 
-- Verifica os tipos com mypy em modo estrito no `make lint` e na integração contínua. @ericof 
+- Remove o `__init__.py` do namespace `portalbrasil`, que passa a ser um namespace implícito (PEP 420). @ericof
+- Reorganiza a instalação nos perfis `base`, `cmfdependencies` e `default`: o conteúdo básico do site é importado pelo perfil `default` e o conteúdo de exemplo, pela distribuição. @ericof
+- Verifica os tipos com mypy em modo estrito no `make lint` e na integração contínua. @ericof
 
 
 #### Teste
 
-- Reescreve a suíte de testes do backend com pytest e `pytest-plone`, cobrindo a criação do site, os tipos de conteúdo, o fluxo de trabalho e os serviços. @ericof 
+- Reescreve a suíte de testes do portalbrasil.legislativo com pytest e `pytest-plone`, cobrindo a criação do site, os tipos de conteúdo, o fluxo de trabalho e os serviços. @ericof
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 #### Breaking
 
-- Troca `@portalbrasil/core` pelo tema `@simplesconsultoria/volto-light-theme` e `volto-form-block` por `@plone/volto-form-block`, sobre o Volto 19.3.0 com pnpm 10. @ericof 
+- Troca `@portalbrasil/core` pelo tema `@simplesconsultoria/volto-light-theme` e `volto-form-block` por `@plone/volto-form-block`, sobre o Volto 19.3.0 com pnpm 10. @ericof
 
 #### Funcionalidade
 
-- Adiciona o bloco Iframe, para incorporar páginas de outros sistemas. @ericof 
-- Adiciona o bloco Múltiplos botões, com links exibidos como botões, cards ou imagens. @ericof 
-- Links para arquivos em listagens e teasers abrem a página do arquivo, que exibe PDFs no navegador, em vez de baixar o arquivo. @ericof 
-- Notícias e galerias novas começam com blocos prontos: notícias com a imagem principal, galerias com a listagem das próprias imagens. @ericof 
+- Adiciona o bloco Iframe, para incorporar páginas de outros sistemas. @ericof
+- Adiciona o bloco Múltiplos botões, com links exibidos como botões, cards ou imagens. @ericof
+- Links para arquivos em listagens e teasers abrem a página do arquivo, que exibe PDFs no navegador, em vez de baixar o arquivo. @ericof
+- Notícias e galerias novas começam com blocos prontos: notícias com a imagem principal, galerias com a listagem das próprias imagens. @ericof
 
 #### Interno
 
-- Migra o pacote para TypeScript em modo estrito, com testes em Vitest e checagem de tipos no `make lint`. O visualizador de PDF da visão de arquivo e a ativação do VLibras passam a ser implementados no próprio pacote. @ericof 
+- Migra o pacote para TypeScript em modo estrito, com testes em Vitest e checagem de tipos no `make lint`. O visualizador de PDF da visão de arquivo e a ativação do VLibras passam a ser implementados no próprio pacote. @ericof
 
 #### Teste
 
-- Testa as funcionalidades que o tema entrega ao Portal Modelo: bloco de imagem principal, variações de listagem e temas de bloco. @ericof 
+- Testa as funcionalidades que o tema entrega ao Portal Modelo: bloco de imagem principal, variações de listagem e temas de bloco. @ericof
 
 
 
@@ -159,50 +159,50 @@ No significant changes.
 
 #### Funcionalidade
 
-- Adiciona o alvo `backend-update-base-content`, que exporta o conteúdo do site para o conteúdo base do pacote. @ericof 
-- Publica a documentação e o Storybook no GitHub Pages: a documentação na raiz do site e o Storybook em `/storybook`. @ericof 
+- Adiciona o alvo `portalbrasil.legislativo-update-base-content`, que exporta o conteúdo do site para o conteúdo base do pacote. @ericof
+- Publica a documentação e o Storybook no GitHub Pages: a documentação na raiz do site e o Storybook em `/storybook`. @ericof
 
 
 #### Correção de Bug
 
-- Corrige a stack local do Docker Compose: `make stack-start`, `make stack-create-site` e `make acceptance-images-build` passam a versão do Python para o build do backend, e `make stack-rm` remove o volume da stack. @ericof 
+- Corrige a stack local do Docker Compose: `make stack-start`, `make stack-create-site` e `make acceptance-images-build` passam a versão do Python para o build do portalbrasil.legislativo, e `make stack-rm` remove o volume da stack. @ericof
 
 
 #### Interno
 
-- Regenera a estrutura do projeto a partir do template `project` do cookieplone, com a integração contínua nos workflows do `plone/meta@2.x` e o `dependabot.yml` em `.github/`. @ericof 
+- Regenera a estrutura do projeto a partir do template `project` do cookieplone, com a integração contínua nos workflows do `plone/meta@2.x` e o `dependabot.yml` em `.github/`. @ericof
 
 
 #### Documentação
 
-- Reescreve a documentação em português do Brasil: tutorial de instalação, guias para criar um site, subir a demonstração com Docker Compose e adicionar formulários, referência de tipos de conteúdo, variáveis de ambiente e alvos do Makefile, e conceitos sobre a distribuição e a organização do projeto. O Vale passa a verificar a ortografia em português do Brasil. @ericof 
+- Reescreve a documentação em português do Brasil: tutorial de instalação, guias para criar um site, subir a demonstração com Docker Compose e adicionar formulários, referência de tipos de conteúdo, variáveis de ambiente e alvos do Makefile, e conceitos sobre a distribuição e a organização do projeto. O Vale passa a verificar a ortografia em português do Brasil. @ericof
 
 
 
 ## 4.0.0a3 (2025-06-05)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Funcionalidade
 
 - Adiciona o comportamento de título de navegação a todos os tipos de conteúdo. @ericof [#9](https://github.com/portal-br/legislativo/issues/9)
-- Atualiza portalbrasil.core para versão 1.0.0a8. @ericof 
+- Atualiza portalbrasil.core para versão 1.0.0a8. @ericof
 
 
 #### Documentação
 
-- Atualiza conteúdo de exemplo. @ericof 
+- Atualiza conteúdo de exemplo. @ericof
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 
 #### Funcionalidade
 
 - Visualizador de PDF na visão padrão de arquivo. @ericof [#12](https://github.com/portal-br/legislativo/issue/12)
-- Atualiza @portalbrasil/core para versão 1.0.0-alpha.8. @ericof 
+- Atualiza @portalbrasil/core para versão 1.0.0-alpha.8. @ericof
 
 
 #### Correção de Bug
@@ -222,28 +222,28 @@ No significant changes.
 
 ## 4.0.0a2 (2025-06-02)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Funcionalidade
 
-- Atualiza conteúdo de exemplo do Portal Modelo. @ericof 
+- Atualiza conteúdo de exemplo do Portal Modelo. @ericof
 
 
 #### Interno
 
-- Atualiza portalbrasil.core para versão 1.0.0a7. @ericof 
+- Atualiza portalbrasil.core para versão 1.0.0a7. @ericof
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 
 #### Interno
 
-- Atualiza .eslintrc.js e tsconfig.json para mapearem o código desse pacote como @portalbrasil/legislativo. @ericof 
-- Atualiza @plone/volto para versão 18.22.0. @ericof 
-- Atualiza @portalbrasil/core para versão 1.0.0-alpha.7. @ericof 
+- Atualiza .eslintrc.js e tsconfig.json para mapearem o código desse pacote como @portalbrasil/legislativo. @ericof
+- Atualiza @plone/volto para versão 18.22.0. @ericof
+- Atualiza @portalbrasil/core para versão 1.0.0-alpha.7. @ericof
 
 
 
@@ -252,23 +252,23 @@ No significant changes.
 
 #### Funcionalidade
 
-- Suporta o uso de variáveis de ambiente nos arquivos Docker compose. @ericof 
+- Suporta o uso de variáveis de ambiente nos arquivos Docker compose. @ericof
 
 
 #### Interno
 
-- GHA: Uso de workflows compartilhados em plone/meta. @ericof 
+- GHA: Uso de workflows compartilhados em plone/meta. @ericof
 
 
 #### Documentação
 
-- Atualiza o arquivo README.md. @ericof 
+- Atualiza o arquivo README.md. @ericof
 
 
 
 ## 4.0.0a1 (2025-04-09)
 
-### Backend
+### portalbrasil.legislativo
 
 
 #### Funcionalidade
@@ -276,8 +276,8 @@ No significant changes.
 - Adiciona dependência do collective.volto.formsupport @ericof [#1](https://github.com/portal-br/legislativo/issues/1)
 - Cria conteúdo de exemplo @rbenevid [#3](https://github.com/portal-br/legislativo/issues/3)
 - Atualiza portalbrasil.core para versão 1.0.0a5 @ericof [#7](https://github.com/portal-br/legislativo/issues/7)
-- Adiciona dependência do portalbrasil.core @plonegovbr 
-- Primeira versão do Portal Modelo @plonegovbr 
+- Adiciona dependência do portalbrasil.core @plonegovbr
+- Primeira versão do Portal Modelo @plonegovbr
 
 
 #### Correção de Bug
@@ -286,15 +286,15 @@ No significant changes.
 
 
 
-### Frontend
+### @portalbrasil/legislativo
 
 
 #### Funcionalidade
 
 - Adiciona dependência do volto-form-support @ericof [#1](https://github.com/portal-br/legislativo/issue/1)
 - Atualiza @portalbrasil/core para versão 1.0.0-alpha.5 @ericof [#7](https://github.com/portal-br/legislativo/issue/7)
-- Adiciona dependência do @portalbrasil/core @plonegovbr 
-- Primeira versão do Portal Modelo@plonegovbr 
+- Adiciona dependência do @portalbrasil/core @plonegovbr
+- Primeira versão do Portal Modelo@plonegovbr
 
 
 
@@ -303,9 +303,7 @@ No significant changes.
 
 #### Interno
 
-- Corrige build da stack local @ericof 
-- GHA: Adiciona workflow para changelog @ericof 
-- GHA: Adiciona workflow para release de imagens após criação de novas tags @ericof 
-- Implementa log na raiz do projeto @ericof 
-
-
+- Corrige build da stack local @ericof
+- GHA: Adiciona workflow para changelog @ericof
+- GHA: Adiciona workflow para release de imagens após criação de novas tags @ericof
+- Implementa log na raiz do projeto @ericof
