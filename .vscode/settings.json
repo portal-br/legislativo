@@ -1,5 +1,7 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": [
+    "./packages/legislativo"
+  ],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -12,10 +14,11 @@
     },
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "ruff.organizeImports": true,
   "python-envs.workspaceSearchPaths": [
     ".venv"
   ],
+  "ruff.organizeImports": true,
+  "ruff.configuration": "backend/pyproject.toml",
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
     "backend/tests",
