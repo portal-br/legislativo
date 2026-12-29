@@ -1,0 +1,1 @@
+Pede a aprovação do ambiente `release` uma vez por release, e não uma vez por pacote: `release.yml` constrói todos os pacotes antes e publica todos em um único job. @ericof
