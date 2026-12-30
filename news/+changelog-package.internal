@@ -1,0 +1,1 @@
+Remove o `changelog_package` da aplicação `backend` no `repository.toml`: ela não tem um `CHANGELOG.md` próprio, então cada release avisava que não conseguia copiá-lo. @ericof

@@ -18,7 +18,6 @@ name = "backend"
 type = "python-plone"
 path = "backend"
 base_package = "Products.CMFPlone"
-changelog_package = "portalbrasil.legislativo"
 
 [[app]]
 name = "frontend"
